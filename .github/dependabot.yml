@@ -1,5 +1,6 @@
-# Dependabot: revisa semanalmente las dependencias de Python (requirements.txt)
-# y abre Pull Requests con las actualizaciones. Las actualizaciones se agrupan en
+# Dependabot: revisa semanalmente las dependencias de Python gestionadas con pipenv
+# (Pipfile + Pipfile.lock; el ecosistema "pip" de Dependabot incluye pipenv) y abre
+# Pull Requests que actualizan ambos archivos. Las actualizaciones se agrupan en
 # un solo PR para que Flask/Werkzeug/Jinja2 (que dependen entre si) suban juntas.
 version: 2
 updates:

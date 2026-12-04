@@ -1,0 +1,21 @@
+# Doxyfile configuration for Doxygen (guia 3.4.2)
+# Genera la documentacion HTML a partir de los comentarios del codigo (app/).
+# Ejecutar desde la raiz del repo:  doxygen Doxyfile
+PROJECT_NAME           = "SecureDev - Ejemplo Python Flask"
+PROJECT_BRIEF          = "App Flask del pipeline DevSecOps (EV3 OCY1102)"
+OUTPUT_DIRECTORY       = build/doxygen
+INPUT                  = app
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+PYTHON_DOCSTRING       = NO
+OPTIMIZE_OUTPUT_JAVA   = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+QUIET                  = YES
+# Alertas de documentacion: se registran en un archivo que revisa el pipeline
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_LOGFILE           = build/doxygen-warnings.log

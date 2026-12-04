@@ -1,8 +1,10 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 reports/
+build/
 .zap-home/
 staging.pid
 *.db

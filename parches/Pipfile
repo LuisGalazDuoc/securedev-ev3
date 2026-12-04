@@ -1,0 +1,18 @@
+# Dependencias ACTUALIZADAS (respaldo manual si Dependabot no genera el PR).
+# Verificado con pip-audit: "No known vulnerabilities found" (dic-2026).
+# Si Dependabot propone versiones mas nuevas, usar las de Dependabot.
+# Uso: cp parches/Pipfile parches/Pipfile.lock .
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "==3.1.3"
+werkzeug = "==3.1.9"
+jinja2 = "==3.1.6"
+gunicorn = "==27.0.1"
+prometheus-flask-exporter = "==0.23.2"
+
+[dev-packages]
+pytest = "==8.3.4"

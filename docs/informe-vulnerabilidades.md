@@ -8,17 +8,17 @@
 | Aplicación | SecureDev (`app/app.py`, basada en `vulnerable_xss_flask.py`) |
 | Repositorio | `<URL del repo GitHub>` |
 | Entorno | VM Kali Linux en Oracle VirtualBox (Jenkins, ZAP, Prometheus, Grafana nativos) |
-| Herramientas | pytest, Bandit, Semgrep, pip-audit, OWASP ZAP, Dependabot |
+| Herramientas | pytest, Bandit, Semgrep, pipenv, pip-audit, OWASP ZAP, Dependabot, Doxygen |
 
 ## 2. Revisiones realizadas (una fila por revisión)
 | # | Fecha | Etapa SDLC | Tipo de revisión | Herramienta | Build / Commit | Resultado |
 |---|---|---|---|---|---|---|
 | R1 | `<fecha>` | Codificación | Revisión manual de código | Lectura de código | commit `<hash1>` | XSS reflejado en `index()` |
-| R2 | `<fecha>` | Build/Test | Pruebas unitarias de seguridad | pytest | Build #`<n>` | `test_xss_reflejado_escapado` FALLA |
-| R3 | `<fecha>` | Build/Test | SAST | Semgrep (regla `flask-xss-reflejado-sin-escape`) | Build #`<n>` | 1 hallazgo ERROR (CWE-79) |
-| R4 | `<fecha>` | Build/Test | SAST | Bandit | Build #`<n>` | 1 Medium: B104 `app.run(host="0.0.0.0")`. No detecta el XSS (no modela f-strings HTML) → justifica usar Semgrep |
-| R5 | `<fecha>` | Build/Test | SCA | pip-audit + Dependabot | Build #`<n>` | `<N>` CVE en Werkzeug, Jinja2, gunicorn |
-| R6 | `<fecha>` | Test (staging) | DAST | OWASP ZAP | Build #`<n>` | XSS Reflejado (High) + cabeceras ausentes (Medium/Low) |
+| R2 | `<fecha>` | Test | Pruebas unitarias de seguridad | pytest | Build #`<n>` | `test_xss_reflejado_escapado` FALLA |
+| R3 | `<fecha>` | Analyze | SAST | Semgrep (regla `flask-xss-reflejado-sin-escape`) | Build #`<n>` | 1 hallazgo ERROR (CWE-79) |
+| R4 | `<fecha>` | Analyze | SAST | Bandit | Build #`<n>` | 1 Medium: B104 `app.run(host="0.0.0.0")`. No detecta el XSS (no modela f-strings HTML) → justifica usar Semgrep |
+| R5 | `<fecha>` | Dependency Management | SCA | pipenv + pip-audit + Dependabot | Build #`<n>` | `<N>` CVE en Werkzeug, Jinja2, gunicorn (`Pipfile.lock`) |
+| R6 | `<fecha>` | Security Test (staging) | DAST | OWASP ZAP | Build #`<n>` | XSS Reflejado (High) + cabeceras ausentes (Medium/Low) |
 | R7 | `<fecha>` | Re-test | Todas las anteriores | Pipeline completo | Build #`<m>` | 0 hallazgos High, despliegue OK |
 
 ## 3. Vulnerabilidades identificadas

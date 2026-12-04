@@ -1,5 +1,6 @@
 """
-SecureDev - Aplicacion de ejemplo (VERSION CORREGIDA - Commit 2)
+@file app.py
+@brief SecureDev - Aplicacion de ejemplo (VERSION CORREGIDA).
 
 Mitigaciones aplicadas sobre el XSS reflejado (CWE-79 / OWASP A03:2021):
   1. Codificacion de salida: markupsafe.escape() antes de insertar la entrada en HTML.
@@ -19,21 +20,26 @@ from markupsafe import escape
 from prometheus_client import Counter
 from prometheus_flask_exporter import PrometheusMetrics
 
+## Largo maximo permitido para el parametro "input" (validacion de entrada).
 MAX_INPUT_LEN = 100
 
-# Patrones tipicos de XSS: solo se usan para DETECTAR y alertar (monitoreo).
-# La proteccion real es escape() (codificacion de salida), no esta lista negra.
+## Patrones tipicos de XSS: solo se usan para DETECTAR y alertar (monitoreo).
+## La proteccion real es escape() (codificacion de salida), no esta lista negra.
 SUSPICIOUS = re.compile(
     r"(<\s*script|javascript:|on\w+\s*=|<\s*img|<\s*svg|<\s*iframe|alert\s*\(|document\.cookie)",
     re.IGNORECASE,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+## Logger de la aplicacion (se lee con: journalctl -u securedev).
 log = logging.getLogger("securedev")
 
+## Aplicacion Flask de SecureDev.
 app = Flask(__name__)
-metrics = PrometheusMetrics(app)  # expone /metrics
+## Exportador de metricas Prometheus (expone /metrics).
+metrics = PrometheusMetrics(app)
 
+## Contador Prometheus de intentos de XSS detectados, por endpoint.
 XSS_ATTEMPTS = Counter(
     "xss_attempts_total",
     "Peticiones con payloads sospechosos de XSS detectados",
@@ -43,6 +49,12 @@ XSS_ATTEMPTS = Counter(
 
 @app.after_request
 def security_headers(resp):
+    """
+    @brief Agrega cabeceras de seguridad HTTP a todas las respuestas.
+
+    @param resp Respuesta Flask generada por el endpoint.
+    @return La misma respuesta con CSP, X-Frame-Options, X-Content-Type-Options, etc.
+    """
     resp.headers["Content-Security-Policy"] = (
         "default-src 'none'; style-src 'self'; img-src 'self'; "
         "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
@@ -60,6 +72,13 @@ def security_headers(resp):
 
 @app.route('/')
 def index():
+    """
+    @brief Endpoint principal: muestra el texto recibido en el parametro "input".
+
+    Parametro de consulta (query string): input = texto ingresado por el usuario.
+    @return HTML con el texto ESCAPADO dentro de un titulo h1, o HTTP 400 si es muy largo.
+    @note Mitigacion de XSS reflejado (CWE-79) mediante markupsafe.escape().
+    """
     user_input = request.args.get('input', '')
 
     if SUSPICIOUS.search(user_input):
@@ -75,6 +94,12 @@ def index():
 
 @app.errorhandler(Exception)
 def handle_error(err):
+    """
+    @brief Manejador global de errores: registra el error sin exponer trazas al usuario.
+
+    @param err Excepcion no controlada.
+    @return Mensaje generico con HTTP 500.
+    """
     log.exception("Error no controlado")
     return "<h1>Error interno</h1>", 500
 
