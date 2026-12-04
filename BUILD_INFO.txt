@@ -1,4 +1,4 @@
 Documentacion generada por Jenkins
-Build:  securedev-pipeline-v2 #1
-Commit: 318f677
-Fecha:  2026-12-04T11:05:51-05:00
+Build:  securedev-pipeline-v2 #2
+Commit: d22189c
+Fecha:  2026-12-04T11:37:33-05:00

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['metrics_0',['metrics',['../namespaceapp.html#a771d11bf648f78612359415c1594572e',1,'app']]]
+  ['format_0',['format',['../namespaceapp.html#a7cd83bd8e40fb13ae9a8f304d1bf07c0',1,'app']]]
 ];

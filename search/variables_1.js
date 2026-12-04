@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['host_0',['host',['../namespaceapp.html#a7fa7c11c7474c128736b1d34b15a0d5e',1,'app']]]
+  ['debug_0',['debug',['../namespaceapp.html#ab4a362027d4aa3246e0e0f57ebf177b0',1,'app']]]
 ];

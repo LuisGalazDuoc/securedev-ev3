@@ -121,42 +121,122 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('app_8py_source
 <div class="contents">
 <a href="app_8py.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespaceapp.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral">@file app.py</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">@brief SecureDev - Aplicacion de ejemplo (VERSION VULNERABLE).</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">@brief SecureDev - Aplicacion de ejemplo (VERSION CORREGIDA).</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">Basada en EV3/vulnerable_xss_flask.py. Solo se agregaron:</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">  - /metrics (prometheus-flask-exporter) para el monitoreo con Prometheus/Grafana.</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral">  - host/port explicitos para ejecutarla dentro de la VM Kali.</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="stringliteral">  - comentarios de documentacion para Doxygen.</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="stringliteral">La vulnerabilidad original (XSS reflejado, CWE-79) se mantiene SIN CAMBIOS.</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">from</span> flask <span class="keyword">import</span> Flask, request</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">from</span> prometheus_flask_exporter <span class="keyword">import</span> PrometheusMetrics</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespaceapp.html#a675b4ea702c13dc4b8c05f985a25b496">   15</a></span>app = Flask(__name__)</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespaceapp.html#a771d11bf648f78612359415c1594572e">   17</a></span>metrics = PrometheusMetrics(app)</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">@app.route(&#39;/&#39;)</span></div>
-<div class="foldopen" id="foldopen00021" data-start="" data-end="">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">   21</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">index</a>():</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="stringliteral">    @brief Endpoint principal: muestra el texto recibido en el parametro &quot;input&quot;.</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="stringliteral">    Parametro de consulta (query string): input = texto ingresado por el usuario.</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="stringliteral">    @return HTML con el texto dentro de un titulo h1.</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="stringliteral">    @warning VULNERABLE a XSS reflejado (CWE-79): la entrada no se escapa.</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment"># VULNERABILIDAD: La entrada del usuario se inserta directamente en la respuesta HTML sin escapado</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    user_input = request.args.get(<span class="stringliteral">&#39;input&#39;</span>, <span class="stringliteral">&#39;&#39;</span>)</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">return</span> f<span class="stringliteral">&#39;&lt;h1&gt;{user_input}&lt;/h1&gt;&#39;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">Mitigaciones aplicadas sobre el XSS reflejado (CWE-79 / OWASP A03:2021):</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="stringliteral">  1. Codificacion de salida: markupsafe.escape() antes de insertar la entrada en HTML.</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="stringliteral">  2. Validacion de entrada: longitud maxima (MAX_INPUT_LEN).</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="stringliteral">  3. Cabeceras de seguridad HTTP (CSP, X-Content-Type-Options, X-Frame-Options, ...).</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="stringliteral">  4. Deteccion y registro de payloads sospechosos -&gt; metrica xss_attempts_total</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="stringliteral">     (Prometheus/Grafana) + log WARNING (journalctl -u securedev).</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="stringliteral">  5. debug=False y sin exponer trazas de error.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="stringliteral">Copiar este archivo sobre app/app.py:   cp parches/app.py app/app.py</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> logging</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> re</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">from</span> flask <span class="keyword">import</span> Flask, request</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> markupsafe <span class="keyword">import</span> escape</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">from</span> prometheus_client <span class="keyword">import</span> Counter</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">from</span> prometheus_flask_exporter <span class="keyword">import</span> PrometheusMetrics</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespaceapp.html#a3370922ff1fd7fba6a9aadeddb7230ef">   24</a></span>MAX_INPUT_LEN = 100</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespaceapp.html#af96ff10bf0832cf82206a095c401f9d0">   28</a></span>SUSPICIOUS = re.compile(</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="stringliteral">r&quot;(&lt;\s*script|javascript:|on\w+\s*=|&lt;\s*img|&lt;\s*svg|&lt;\s*iframe|alert\s*\&zwj;(|document\.cookie)&quot;</span>,</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    re.IGNORECASE,</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>)</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespaceapp.html#a7cd83bd8e40fb13ae9a8f304d1bf07c0">   33</a></span>logging.basicConfig(level=logging.INFO, format=<span class="stringliteral">&quot;%(asctime)s %(levelname)s %(name)s %(message)s&quot;</span>)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespaceapp.html#a884fd4d09ca9554dcf7342873cfe19ee">   35</a></span>log = logging.getLogger(<span class="stringliteral">&quot;securedev&quot;</span>)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="namespaceapp.html#a675b4ea702c13dc4b8c05f985a25b496">   38</a></span>app = Flask(__name__)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="namespaceapp.html#a771d11bf648f78612359415c1594572e">   40</a></span>metrics = PrometheusMetrics(app)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="namespaceapp.html#a73a46395aff8774bc7f9b0755edf4b50">   43</a></span>XSS_ATTEMPTS = Counter(</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="stringliteral">&quot;xss_attempts_total&quot;</span>,</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="stringliteral">&quot;Peticiones con payloads sospechosos de XSS detectados&quot;</span>,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    [<span class="stringliteral">&quot;endpoint&quot;</span>],</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">@app.after_request</span></div>
+<div class="foldopen" id="foldopen00051" data-start="" data-end="">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="namespaceapp.html#a99635ab3c5f3283852428d5b5630cb39">   51</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceapp.html#a99635ab3c5f3283852428d5b5630cb39">security_headers</a>(resp):</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="stringliteral">    @brief Agrega cabeceras de seguridad HTTP a todas las respuestas.</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="stringliteral">    @param resp Respuesta Flask generada por el endpoint.</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="stringliteral">    @return La misma respuesta con CSP, X-Frame-Options, X-Content-Type-Options, etc.</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    resp.headers[<span class="stringliteral">&quot;Content-Security-Policy&quot;</span>] = (</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="stringliteral">&quot;default-src &#39;none&#39;; style-src &#39;self&#39;; img-src &#39;self&#39;; &quot;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="stringliteral">&quot;frame-ancestors &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;self&#39;&quot;</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    )</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    resp.headers[<span class="stringliteral">&quot;X-Content-Type-Options&quot;</span>] = <span class="stringliteral">&quot;nosniff&quot;</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    resp.headers[<span class="stringliteral">&quot;X-Frame-Options&quot;</span>] = <span class="stringliteral">&quot;DENY&quot;</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    resp.headers[<span class="stringliteral">&quot;Referrer-Policy&quot;</span>] = <span class="stringliteral">&quot;no-referrer&quot;</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    resp.headers[<span class="stringliteral">&quot;Permissions-Policy&quot;</span>] = <span class="stringliteral">&quot;geolocation=(), camera=(), microphone=()&quot;</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    resp.headers[<span class="stringliteral">&quot;Cross-Origin-Opener-Policy&quot;</span>] = <span class="stringliteral">&quot;same-origin&quot;</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    resp.headers[<span class="stringliteral">&quot;Cross-Origin-Resource-Policy&quot;</span>] = <span class="stringliteral">&quot;same-origin&quot;</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    resp.headers[<span class="stringliteral">&quot;Cache-Control&quot;</span>] = <span class="stringliteral">&quot;no-store&quot;</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    resp.headers[<span class="stringliteral">&quot;Server&quot;</span>] = <span class="stringliteral">&quot;SecureDev&quot;</span>  <span class="comment"># oculta la version de gunicorn/werkzeug</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> resp</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="preprocessor">@app.route(&#39;/&#39;)</span></div>
 </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespaceapp.html#a7fa7c11c7474c128736b1d34b15a0d5e">   35</a></span>    app.run(host=<span class="stringliteral">&quot;0.0.0.0&quot;</span>, port=5000)</div>
-<div class="ttc" id="anamespaceapp_html_a149eb92716c1084a935e04a8d95f7347"><div class="ttname"><a href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">app.index</a></div><div class="ttdeci">index()</div><div class="ttdoc">Endpoint principal: muestra el texto recibido en el parametro &quot;input&quot;.</div><div class="ttdef"><b>Definition</b> <a href="#l00021">app.py:21</a></div></div>
+<div class="foldopen" id="foldopen00074" data-start="" data-end="">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">   74</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">index</a>():</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="stringliteral">    @brief Endpoint principal: muestra el texto recibido en el parametro &quot;input&quot;.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="stringliteral">    Parametro de consulta (query string): input = texto ingresado por el usuario.</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="stringliteral">    @return HTML con el texto ESCAPADO dentro de un titulo h1, o HTTP 400 si es muy largo.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="stringliteral">    @note Mitigacion de XSS reflejado (CWE-79) mediante markupsafe.escape().</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    user_input = request.args.get(<span class="stringliteral">&#39;input&#39;</span>, <span class="stringliteral">&#39;&#39;</span>)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">if</span> SUSPICIOUS.search(user_input):</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        XSS_ATTEMPTS.labels(endpoint=<span class="stringliteral">&quot;/&quot;</span>).inc()</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        log.warning(<span class="stringliteral">&quot;Posible intento de XSS desde %s: %r&quot;</span>, request.remote_addr, user_input[:200])</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> len(user_input) &gt; MAX_INPUT_LEN:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&lt;h1&gt;Entrada demasiado larga&lt;/h1&gt;&quot;</span>, 400</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment"># MITIGACION: la entrada se codifica (escape) antes de insertarse en el HTML</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">return</span> f<span class="stringliteral">&#39;&lt;h1&gt;{escape(user_input)}&lt;/h1&gt;&#39;</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">@app.errorhandler(Exception)</span></div>
+</div>
+<div class="foldopen" id="foldopen00096" data-start="" data-end="">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="namespaceapp.html#a9f8f19541f26aa68893e8e9bf579d683">   96</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceapp.html#a9f8f19541f26aa68893e8e9bf579d683">handle_error</a>(err):</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="stringliteral">    @brief Manejador global de errores: registra el error sin exponer trazas al usuario.</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="stringliteral">    @param err Excepcion no controlada.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="stringliteral">    @return Mensaje generico con HTTP 500.</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    log.exception(<span class="stringliteral">&quot;Error no controlado&quot;</span>)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;&lt;h1&gt;Error interno&lt;/h1&gt;&quot;</span>, 500</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="comment"># Solo para pruebas locales: escucha en loopback (Bandit B104 corregido).</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment"># En produccion la app la sirve gunicorn (deploy/securedev.service).</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="namespaceapp.html#ab4a362027d4aa3246e0e0f57ebf177b0">  110</a></span>    app.run(host=<span class="stringliteral">&quot;127.0.0.1&quot;</span>, port=5000, debug=<span class="keyword">False</span>)</div>
+<div class="ttc" id="anamespaceapp_html_a149eb92716c1084a935e04a8d95f7347"><div class="ttname"><a href="namespaceapp.html#a149eb92716c1084a935e04a8d95f7347">app.index</a></div><div class="ttdeci">index()</div><div class="ttdoc">Endpoint principal: muestra el texto recibido en el parametro &quot;input&quot;.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">app.py:74</a></div></div>
+<div class="ttc" id="anamespaceapp_html_a99635ab3c5f3283852428d5b5630cb39"><div class="ttname"><a href="namespaceapp.html#a99635ab3c5f3283852428d5b5630cb39">app.security_headers</a></div><div class="ttdeci">security_headers(resp)</div><div class="ttdoc">Agrega cabeceras de seguridad HTTP a todas las respuestas.</div><div class="ttdef"><b>Definition</b> <a href="#l00051">app.py:51</a></div></div>
+<div class="ttc" id="anamespaceapp_html_a9f8f19541f26aa68893e8e9bf579d683"><div class="ttname"><a href="namespaceapp.html#a9f8f19541f26aa68893e8e9bf579d683">app.handle_error</a></div><div class="ttdeci">handle_error(err)</div><div class="ttdoc">Manejador global de errores: registra el error sin exponer trazas al usuario.</div><div class="ttdef"><b>Definition</b> <a href="#l00096">app.py:96</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -122,19 +122,63 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceapp.h
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a99635ab3c5f3283852428d5b5630cb39" id="r_a99635ab3c5f3283852428d5b5630cb39"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a99635ab3c5f3283852428d5b5630cb39">security_headers</a> (resp)</td></tr>
+<tr class="memdesc:a99635ab3c5f3283852428d5b5630cb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agrega cabeceras de seguridad HTTP a todas las respuestas.  <br /></td></tr>
 <tr class="memitem:a149eb92716c1084a935e04a8d95f7347" id="r_a149eb92716c1084a935e04a8d95f7347"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a149eb92716c1084a935e04a8d95f7347">index</a> ()</td></tr>
 <tr class="memdesc:a149eb92716c1084a935e04a8d95f7347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Endpoint principal: muestra el texto recibido en el parametro "input".  <br /></td></tr>
+<tr class="memitem:a9f8f19541f26aa68893e8e9bf579d683" id="r_a9f8f19541f26aa68893e8e9bf579d683"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9f8f19541f26aa68893e8e9bf579d683">handle_error</a> (err)</td></tr>
+<tr class="memdesc:a9f8f19541f26aa68893e8e9bf579d683"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manejador global de errores: registra el error sin exponer trazas al usuario.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a3370922ff1fd7fba6a9aadeddb7230ef" id="r_a3370922ff1fd7fba6a9aadeddb7230ef"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3370922ff1fd7fba6a9aadeddb7230ef">MAX_INPUT_LEN</a> = 100</td></tr>
+<tr class="memdesc:a3370922ff1fd7fba6a9aadeddb7230ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largo maximo permitido para el parametro "input" (validacion de entrada).  <br /></td></tr>
+<tr class="memitem:af96ff10bf0832cf82206a095c401f9d0" id="r_af96ff10bf0832cf82206a095c401f9d0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af96ff10bf0832cf82206a095c401f9d0">SUSPICIOUS</a></td></tr>
+<tr class="memdesc:af96ff10bf0832cf82206a095c401f9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Patrones tipicos de XSS: solo se usan para DETECTAR y alertar (monitoreo).  <br /></td></tr>
+<tr class="memitem:a945cd6638431171676cc257366416b8d" id="r_a945cd6638431171676cc257366416b8d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a945cd6638431171676cc257366416b8d">level</a></td></tr>
+<tr class="memitem:a3501835e236154dfca58904e09f3983f" id="r_a3501835e236154dfca58904e09f3983f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3501835e236154dfca58904e09f3983f">INFO</a></td></tr>
+<tr class="memitem:a7cd83bd8e40fb13ae9a8f304d1bf07c0" id="r_a7cd83bd8e40fb13ae9a8f304d1bf07c0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7cd83bd8e40fb13ae9a8f304d1bf07c0">format</a></td></tr>
+<tr class="memitem:a884fd4d09ca9554dcf7342873cfe19ee" id="r_a884fd4d09ca9554dcf7342873cfe19ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a884fd4d09ca9554dcf7342873cfe19ee">log</a> = logging.getLogger(&quot;securedev&quot;)</td></tr>
+<tr class="memdesc:a884fd4d09ca9554dcf7342873cfe19ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logger de la aplicacion (se lee con: journalctl -u securedev).  <br /></td></tr>
 <tr class="memitem:a675b4ea702c13dc4b8c05f985a25b496" id="r_a675b4ea702c13dc4b8c05f985a25b496"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a675b4ea702c13dc4b8c05f985a25b496">app</a> = Flask(__name__)</td></tr>
 <tr class="memdesc:a675b4ea702c13dc4b8c05f985a25b496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplicacion Flask de SecureDev.  <br /></td></tr>
 <tr class="memitem:a771d11bf648f78612359415c1594572e" id="r_a771d11bf648f78612359415c1594572e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a771d11bf648f78612359415c1594572e">metrics</a> = PrometheusMetrics(<a class="el" href="#a675b4ea702c13dc4b8c05f985a25b496">app</a>)</td></tr>
 <tr class="memdesc:a771d11bf648f78612359415c1594572e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exportador de metricas Prometheus (expone /metrics).  <br /></td></tr>
+<tr class="memitem:a73a46395aff8774bc7f9b0755edf4b50" id="r_a73a46395aff8774bc7f9b0755edf4b50"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73a46395aff8774bc7f9b0755edf4b50">XSS_ATTEMPTS</a></td></tr>
+<tr class="memdesc:a73a46395aff8774bc7f9b0755edf4b50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contador Prometheus de intentos de XSS detectados, por endpoint.  <br /></td></tr>
 <tr class="memitem:a7fa7c11c7474c128736b1d34b15a0d5e" id="r_a7fa7c11c7474c128736b1d34b15a0d5e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7fa7c11c7474c128736b1d34b15a0d5e">host</a></td></tr>
 <tr class="memitem:ae996542be63ac459a38531f7c2dd0a49" id="r_ae996542be63ac459a38531f7c2dd0a49"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae996542be63ac459a38531f7c2dd0a49">port</a></td></tr>
+<tr class="memitem:ab4a362027d4aa3246e0e0f57ebf177b0" id="r_ab4a362027d4aa3246e0e0f57ebf177b0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab4a362027d4aa3246e0e0f57ebf177b0">debug</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a9f8f19541f26aa68893e8e9bf579d683" name="a9f8f19541f26aa68893e8e9bf579d683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f8f19541f26aa68893e8e9bf579d683">&#9670;&#160;</a></span>handle_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">handle_error </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>err</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Manejador global de errores: registra el error sin exponer trazas al usuario. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">err</td><td>Excepcion no controlada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Mensaje generico con HTTP 500. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00096">96</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
 <a id="a149eb92716c1084a935e04a8d95f7347" name="a149eb92716c1084a935e04a8d95f7347"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a149eb92716c1084a935e04a8d95f7347">&#9670;&#160;</a></span>index()</h2>
 
@@ -151,10 +195,38 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Endpoint principal: muestra el texto recibido en el parametro "input". </p>
-<p>Parametro de consulta (query string): input = texto ingresado por el usuario. </p><dl class="section return"><dt>Returns</dt><dd>HTML con el texto dentro de un titulo h1. </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>VULNERABLE a XSS reflejado (CWE-79): la entrada no se escapa. </dd></dl>
+<p>Parametro de consulta (query string): input = texto ingresado por el usuario. </p><dl class="section return"><dt>Returns</dt><dd>HTML con el texto ESCAPADO dentro de un titulo h1, o HTTP 400 si es muy largo. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Mitigacion de XSS reflejado (CWE-79) mediante markupsafe.escape(). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00021">21</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00074">74</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a99635ab3c5f3283852428d5b5630cb39" name="a99635ab3c5f3283852428d5b5630cb39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99635ab3c5f3283852428d5b5630cb39">&#9670;&#160;</a></span>security_headers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">security_headers </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>resp</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agrega cabeceras de seguridad HTTP a todas las respuestas. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">resp</td><td>Respuesta Flask generada por el endpoint. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>La misma respuesta con CSP, X-Frame-Options, X-Content-Type-Options, etc. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00051">51</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
 
 </div>
 </div>
@@ -173,7 +245,39 @@ Variables</h2></td></tr>
 
 <p>Aplicacion Flask de SecureDev. </p>
 
-<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00015">15</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00038">38</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="ab4a362027d4aa3246e0e0f57ebf177b0" name="ab4a362027d4aa3246e0e0f57ebf177b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4a362027d4aa3246e0e0f57ebf177b0">&#9670;&#160;</a></span>debug</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.debug</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00110">110</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a7cd83bd8e40fb13ae9a8f304d1bf07c0" name="a7cd83bd8e40fb13ae9a8f304d1bf07c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cd83bd8e40fb13ae9a8f304d1bf07c0">&#9670;&#160;</a></span>format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.format</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00033">33</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
 
 </div>
 </div>
@@ -189,7 +293,75 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00110">110</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a3501835e236154dfca58904e09f3983f" name="a3501835e236154dfca58904e09f3983f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3501835e236154dfca58904e09f3983f">&#9670;&#160;</a></span>INFO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.INFO</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00033">33</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a945cd6638431171676cc257366416b8d" name="a945cd6638431171676cc257366416b8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a945cd6638431171676cc257366416b8d">&#9670;&#160;</a></span>level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.level</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00033">33</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a884fd4d09ca9554dcf7342873cfe19ee" name="a884fd4d09ca9554dcf7342873cfe19ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a884fd4d09ca9554dcf7342873cfe19ee">&#9670;&#160;</a></span>log</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.log = logging.getLogger(&quot;securedev&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Logger de la aplicacion (se lee con: journalctl -u securedev). </p>
+
 <p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00035">35</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a3370922ff1fd7fba6a9aadeddb7230ef" name="a3370922ff1fd7fba6a9aadeddb7230ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3370922ff1fd7fba6a9aadeddb7230ef">&#9670;&#160;</a></span>MAX_INPUT_LEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int app.MAX_INPUT_LEN = 100</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Largo maximo permitido para el parametro "input" (validacion de entrada). </p>
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00024">24</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
 
 </div>
 </div>
@@ -207,7 +379,7 @@ Variables</h2></td></tr>
 
 <p>Exportador de metricas Prometheus (expone /metrics). </p>
 
-<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00017">17</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00040">40</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
 
 </div>
 </div>
@@ -223,7 +395,53 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00035">35</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00110">110</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="af96ff10bf0832cf82206a095c401f9d0" name="af96ff10bf0832cf82206a095c401f9d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af96ff10bf0832cf82206a095c401f9d0">&#9670;&#160;</a></span>SUSPICIOUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.SUSPICIOUS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=  re.compile(</div>
+<div class="line">    <span class="stringliteral">r&quot;(&lt;\s*script|javascript:|on\w+\s*=|&lt;\s*img|&lt;\s*svg|&lt;\s*iframe|alert\s*\&zwj;(|document\.cookie)&quot;</span>,</div>
+<div class="line">    re.IGNORECASE,</div>
+<div class="line">)</div>
+</div><!-- fragment -->
+<p>Patrones tipicos de XSS: solo se usan para DETECTAR y alertar (monitoreo). </p>
+<p>La proteccion real es escape() (codificacion de salida), no esta lista negra. </p>
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00028">28</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
+
+</div>
+</div>
+<a id="a73a46395aff8774bc7f9b0755edf4b50" name="a73a46395aff8774bc7f9b0755edf4b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a46395aff8774bc7f9b0755edf4b50">&#9670;&#160;</a></span>XSS_ATTEMPTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">app.XSS_ATTEMPTS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=  Counter(</div>
+<div class="line">    <span class="stringliteral">&quot;xss_attempts_total&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Peticiones con payloads sospechosos de XSS detectados&quot;</span>,</div>
+<div class="line">    [<span class="stringliteral">&quot;endpoint&quot;</span>],</div>
+<div class="line">)</div>
+</div><!-- fragment -->
+<p>Contador Prometheus de intentos de XSS detectados, por endpoint. </p>
+
+<p class="definition">Definition at line <a class="el" href="app_8py_source.html#l00043">43</a> of file <a class="el" href="app_8py_source.html">app.py</a>.</p>
 
 </div>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['index_0',['index',['../namespaceapp.html#a149eb92716c1084a935e04a8d95f7347',1,'app']]]
+  ['handle_5ferror_0',['handle_error',['../namespaceapp.html#a9f8f19541f26aa68893e8e9bf579d683',1,'app']]]
 ];
