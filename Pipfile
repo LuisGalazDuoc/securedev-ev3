@@ -5,17 +5,18 @@
 #   Jinja2 3.1.2    -> CVE-2024-22195, CVE-2024-34064, CVE-2024-56201, CVE-2024-56326, CVE-2025-27516
 #   gunicorn 21.2.0 -> CVE-2024-1135, CVE-2024-6827
 # Pipfile.lock fija ademas las dependencias transitivas con sus hashes SHA-256.
+
 [[source]]
 url = "https://pypi.org/simple"
 verify_ssl = true
 name = "pypi"
 
 [packages]
-flask = "==3.0.0"
-werkzeug = "==3.0.0"
-jinja2 = "==3.1.2"
-gunicorn = "==21.2.0"
+werkzeug = "==3.1.9"
+jinja2 = "==3.1.6"
+gunicorn = "==22.0.0"
 prometheus-flask-exporter = "==0.23.0"
+flask = "==3.1.3"
 
 [dev-packages]
-pytest = "==8.3.4"
+pytest = "==9.0.3"
