@@ -1,0 +1,60 @@
+# Plan de OWASP ZAP Automation Framework.
+# Jenkins reemplaza __TARGET__ y __REPORT_DIR__ antes de ejecutar:
+#   zap.sh -cmd -port 8095 -autorun reports/zap-plan.yaml
+# Prueba manual en la VM:
+#   sed -e 's#__TARGET__#http://127.0.0.1:5000#' -e 's#__REPORT_DIR__#/tmp#' zap/zap-automation.yaml > /tmp/plan.yaml
+#   /usr/share/zaproxy/zap.sh -cmd -port 8095 -autorun /tmp/plan.yaml
+env:
+  contexts:
+    - name: securedev
+      urls:
+        - "__TARGET__"
+      includePaths:
+        - "__TARGET__.*"
+  parameters:
+    failOnError: false
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+
+  # Semilla: le indica a ZAP que existe el parametro ?input= para atacarlo
+  - type: requestor
+    requests:
+      - url: "__TARGET__/?input=test"
+        method: GET
+
+  - type: spider
+    parameters:
+      context: securedev
+      maxDuration: 2
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+
+  # Escaneo activo: incluye la regla 40012 "Cross Site Scripting (Reflected)"
+  - type: activeScan
+    parameters:
+      context: securedev
+      maxRuleDurationInMins: 2
+      maxScanDurationInMins: 10
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "__REPORT_DIR__"
+      reportFile: zap-report.html
+      reportTitle: "SecureDev - Reporte OWASP ZAP"
+    risks: [info, low, medium, high]
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "__REPORT_DIR__"
+      reportFile: zap-report.json
+    risks: [info, low, medium, high]

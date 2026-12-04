@@ -1,0 +1,36 @@
+# Reglas de alerta de Prometheus (se ven en http://<IP-VM>:9090/alerts)
+groups:
+  - name: securedev-seguridad
+    rules:
+      - alert: IntentoXSSDetectado
+        expr: increase(xss_attempts_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Intentos de XSS contra SecureDev"
+          description: "{{ $value }} payload(s) XSS en los ultimos 5 min (endpoint {{ $labels.endpoint }})."
+
+      - alert: TasaErrores4xxAlta
+        expr: sum(rate(flask_http_request_total{status=~"4.."}[5m])) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Muchas respuestas 4xx (posible escaneo o fuerza bruta)"
+
+      - alert: ErroresServidor5xx
+        expr: sum(rate(flask_http_request_total{status=~"5.."}[5m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "La app esta devolviendo errores 5xx"
+
+      - alert: SecureDevCaida
+        expr: up{job="securedev"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "La app SecureDev de produccion no responde"

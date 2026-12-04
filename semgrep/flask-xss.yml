@@ -1,0 +1,32 @@
+# Regla SAST local (no requiere Internet) para detectar XSS reflejado en Flask:
+# datos de request.args/form/values que llegan a un "return" de una ruta sin escapar.
+rules:
+  - id: flask-xss-reflejado-sin-escape
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      XSS reflejado (CWE-79): un dato controlado por el usuario (request.*) se devuelve
+      en la respuesta HTML sin codificar. Use markupsafe.escape() o plantillas Jinja2
+      con autoescape.
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+      owasp: "A03:2021 - Injection"
+      confidence: HIGH
+    pattern-sources:
+      - pattern: flask.request.args.get(...)
+      - pattern: flask.request.form.get(...)
+      - pattern: flask.request.values.get(...)
+      - pattern: flask.request.args[...]
+    pattern-sanitizers:
+      - pattern: markupsafe.escape(...)
+      - pattern: flask.escape(...)
+      - pattern: html.escape(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-inside: |
+              @$APP.route(...)
+              def $FUNC(...):
+                ...
+          - pattern: return $RET
+          - focus-metavariable: $RET

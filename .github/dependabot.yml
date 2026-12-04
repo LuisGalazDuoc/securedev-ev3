@@ -1,0 +1,25 @@
+# Dependabot: revisa semanalmente las dependencias de Python (requirements.txt)
+# y abre Pull Requests con las actualizaciones. Las actualizaciones se agrupan en
+# un solo PR para que Flask/Werkzeug/Jinja2 (que dependen entre si) suban juntas.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Santiago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      python-versiones:
+        applies-to: version-updates
+        patterns: ["*"]

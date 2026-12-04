@@ -1,0 +1,35 @@
+# /etc/prometheus/prometheus.yml  (Kali: paquete "prometheus")
+# Instalacion:  sudo cp monitoring/prometheus.yml /etc/prometheus/prometheus.yml
+#               sudo cp monitoring/alert_rules.yml /etc/prometheus/alert_rules.yml
+#               promtool check config /etc/prometheus/prometheus.yml
+#               sudo systemctl restart prometheus
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Metricas del sistema operativo de la VM (CPU, RAM, disco, red)
+  - job_name: node
+    static_configs:
+      - targets: ["localhost:9100"]
+
+  # App SecureDev en produccion (prometheus-flask-exporter -> /metrics)
+  - job_name: securedev
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:5000"]
+        labels:
+          env: produccion
+
+  # Jenkins (plugin "Prometheus metrics" -> /prometheus/)
+  - job_name: jenkins
+    metrics_path: /prometheus/
+    static_configs:
+      - targets: ["localhost:8080"]

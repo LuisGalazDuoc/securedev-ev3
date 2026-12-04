@@ -1,0 +1,4 @@
+# Permite al usuario jenkins SOLO reiniciar el servicio de produccion (minimo privilegio).
+# Instalacion:  sudo install -m 0440 deploy/sudoers-jenkins /etc/sudoers.d/jenkins-securedev
+#               sudo visudo -c
+jenkins ALL=(root) NOPASSWD: /usr/bin/systemctl restart securedev, /usr/bin/systemctl status securedev

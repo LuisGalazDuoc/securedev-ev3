@@ -1,0 +1,33 @@
+# Servicio systemd del entorno de PRODUCCION de SecureDev (reemplaza al contenedor Docker).
+# Instalacion:  sudo cp deploy/securedev.service /etc/systemd/system/
+#               sudo systemctl daemon-reload && sudo systemctl enable securedev
+[Unit]
+Description=SecureDev Flask app (produccion)
+After=network.target
+
+[Service]
+Type=simple
+User=securedev
+Group=securedev
+WorkingDirectory=/opt/securedev/app
+ExecStart=/opt/securedev/venv/bin/gunicorn --bind 0.0.0.0:5000 --workers 1 --threads 4 \
+          --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+
+# Endurecimiento (aislamiento equivalente al que daria un contenedor)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/securedev
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
